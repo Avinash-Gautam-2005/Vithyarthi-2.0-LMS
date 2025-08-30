@@ -1,0 +1,32 @@
+﻿node_modules/
+dist/
+build/
+.vite/
+.cache/
+.temp/
+
+# uploads/media (avoid >100MB)
+server/uploads/
+public/uploads/
+uploads/
+*.mp4
+*.mov
+*.zip
+*.rar
+*.7z
+
+# env/secrets
+.env
+.env.*
+!.env.example
+
+# OS/IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+server/index.js
+
+server/.env
+
+server/.env

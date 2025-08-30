@@ -1,0 +1,71 @@
+require("dotenv").config();
+
+const express=require("express");
+const cors=require("cors");
+const mongoose=require("mongoose");
+
+const authRoutes=require("./routes/auth-routes/index");
+const mediaRoutes=require("./routes/instructor-routes/media-routes");
+const instructorCourseRoutes=require("./routes/instructor-routes/course-routes");
+const studentViewCourseRoutes=require("./routes/student-routes/course-routes");
+const studentViewOrderRoutes=require("./routes/student-routes/order-routes");
+const studentCoursesRoutes=require("./routes/student-routes/student-courses-routes");
+const studentCoursesProgressRoutes=require("./routes/student-routes/course-progress-routes");
+
+
+
+const app=express();
+const PORT=process.env.PORT || 5000;
+const MONGO_URI= process.env.MONGO_URI;
+
+
+
+app.use(
+    cors({
+    origin: process.env.CLIENT_URL,
+    methods:["GET","POST","DELETE","PUT"],
+    allowedHeaders: ["Content-Type","Authorization"],
+})
+);
+
+
+
+
+app.use(express.json());
+
+// database connection.
+mongoose
+.connect(MONGO_URI)
+.then(()=>console.log("MongoDB connected successfully"))
+.catch((e)=>console.log(e));
+
+// routes configuration.
+app.use("/auth",authRoutes);
+app.use('/media',mediaRoutes);
+app.use('/instructor/course' , instructorCourseRoutes);
+app.use('/student/course' , studentViewCourseRoutes);
+app.use('/student/order' , studentViewOrderRoutes);
+app.use('/student/courses-bought' , studentCoursesRoutes);
+app.use('/student/course-progress', studentCoursesProgressRoutes);
+
+
+
+
+
+
+app.use((err,req,res,next)=>{
+    console.log(err.stack);
+    res.status(500).json({
+        success:false,
+        message:'someting went wrong',
+    })
+})
+
+
+
+
+
+// listening to the server at port 5000;
+app.listen(PORT,()=>{
+    console.log(`Server is running on port ${PORT}`);
+});
